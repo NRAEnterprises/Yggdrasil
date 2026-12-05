@@ -1,0 +1,17 @@
+[project]
+name = 'yggdrasil-governance'
+version = '0.1.0'
+requires-python = '>=3.11'
+dependencies = ['PyYAML>=6.0.2,<7']
+
+[project.optional-dependencies]
+test = ['pytest>=8,<10']
+
+[tool.setuptools]
+py-modules = ['ygg_common', 'audit_repo']
+
+[tool.setuptools.packages.find]
+include = ['agents', 'projects', 'ledger', 'authority', 'authority.tailscale', 'comms', 'extensions']
+
+[tool.pytest.ini_options]
+testpaths = ['tests']

@@ -1,0 +1,9 @@
+schema_version: '1.0'
+invariants:
+  INV-001: Projects are isolated by default and bridges require explicit approval.
+  INV-002: Agent identities and lifecycle state come from manifests, not a fixed fleet.
+  INV-003: Proposals and spitballs do not carry mutation authority.
+  INV-004: Tailscale allocations and key namespaces are unique; secrets are external.
+  INV-005: Governance changes have audit events; rollback records are append-only by convention.
+  INV-006: Warehouse pointers carry a project, allowed partition and SHA-256 digest.
+  INV-007: Extensions are non-authoritative and cannot mutate core state.

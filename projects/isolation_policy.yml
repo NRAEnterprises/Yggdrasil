@@ -1,0 +1,8 @@
+schema_version: '1.0'
+default_posture: DENY_ALL_CROSS_PROJECT
+workspace_rules:
+  root_directory: /projects/workspaces
+  required_manifest_file: project_manifest.yml
+  naming_pattern: '^[a-z0-9][a-z0-9_-]{2,48}$'
+  reserved_ids: [system-core, default, shared, global]
+approved_bridges: []

@@ -1,0 +1,18 @@
+schema_version: '1.0'
+identity:
+  agent_id: <agent_id>
+  class: scout
+  display_name: <Display name>
+lifecycle:
+  status: pending
+project_scope:
+  primary_project_id: <project_id>
+  allow_cross_project: false
+network:
+  tailscale:
+    tag: tag:ygg-agent-<agent_id>
+    ip: <tailscale_ip>
+security:
+  key_isolation:
+    namespace: agent-<agent_id>
+    secret_store_ref: /etc/yggdrasil/keys/agent-<agent_id>/

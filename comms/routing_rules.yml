@@ -1,0 +1,48 @@
+schema_version: '1.0'
+contract_kind: yggdrasil_routing_rules
+envelope_rules:
+  require_project_id: true
+  allow_cross_project_routing: false
+  forbid_reserved_project_ids: [system-core, default, shared, global]
+  correlation_id:
+    required: true
+    pattern: 'CORR-[0-9]{8}-[A-Za-z0-9_-]{6,32}'
+  origin_tagging:
+    require_origin_id: true
+    drop_if_sender_equals_target_agent: true
+    forbid_self_echo_on_same_origin: true
+hop_limits:
+  default_max_hops: 4
+  audit_event_type_on_loop: ISOLATION_VIOLATION_BLOCKED
+epistemic_enforcement:
+  missing_tag_default_mode: spitball
+cross_project_routing:
+  enabled: false
+  bridge_id_pattern: 'BRG-[0-9]{8}-[0-9]{3}'
+channels:
+  discord:
+    max_hops: 3
+    require_webhook_origin_tag: true
+    accept_untrusted_x_raw_posts: false
+    routes:
+      - route_id: intel_bus
+        allowed_modes: [spitball, proposal]
+      - route_id: operator_review
+        allowed_modes: [spitball, proposal, directive]
+        directive_requires_explicit_tag: true
+  telegram:
+    require_partition_key: true
+    allowed_partitions: [builds, artifacts, snapshots, build_room, evidence_vault]
+    routes:
+      - route_id: warehouse_read
+        allowed_modes: [spitball, proposal]
+      - route_id: warehouse_write
+        allowed_modes: [directive]
+        directive_requires_explicit_tag: true
+        allow_state_mutation: true
+  support_ingress:
+    max_hops: 2
+    routes:
+      - route_id: customer_support
+        allowed_modes: [spitball, proposal]
+        allow_state_mutation: false

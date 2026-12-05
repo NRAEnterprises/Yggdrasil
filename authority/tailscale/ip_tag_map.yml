@@ -1,0 +1,5 @@
+schema_version: '1.0'
+ip_cooldown_hours: 24
+core_nodes: []
+dynamic_agents: []
+quarantined_ips: []

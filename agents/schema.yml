@@ -1,0 +1,6 @@
+schema_version: '1.0'
+fields:
+  identity:
+    properties:
+      class:
+        enum: [scout, builder, auditor, archivist, support]

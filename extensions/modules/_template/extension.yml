@@ -1,0 +1,53 @@
+schema_version: '1.0'
+contract_kind: yggdrasil_extension_module
+module:
+  module_id: <module_id>
+  display_name: <Display name>
+  category: spatial_ui_3d
+  version: '0.1.0'
+  status: disabled
+  summary: <Describe the non-authoritative view>
+project_scope:
+  project_scoped: true
+  primary_project_id: <project_id>
+  allow_cross_project: false
+  approved_bridge_ids: []
+authority_and_keys:
+  can_mutate_core_state: false
+  can_issue_directives: false
+  can_modify_tailscale_acl_or_keys: false
+  can_write_ledger_directly: false
+  default_emitted_mode: spitball
+  allowed_emitted_modes: [spitball, proposal]
+  key_isolation:
+    namespace: ext-<module_id>
+    secret_store_ref: /etc/yggdrasil/keys/ext-<module_id>/
+    forbid_shared_agent_keys: true
+    forbid_secrets_in_repo: true
+data_access:
+  read_only_snapshots: true
+  allow_agent_state_read: true
+  allow_agent_memory_mutation: false
+  allow_warehouse_pointer_read: true
+  allow_warehouse_pointer_write: false
+  forbid_support_ingress_bridge: true
+  forbid_raw_x_feed_bypass: true
+presentation_capabilities:
+  spatial_ui_3d:
+    enabled: false
+    read_agent_roster_dynamically: true
+    hardcode_agent_ids: false
+    render_mode: non_authoritative_view
+  agent_avatar:
+    enabled: false
+    bind_to_dynamic_agent_manifest: true
+    reflect_epistemic_mode_and_health: true
+  voice_interface:
+    enabled: false
+    require_explicit_directive_confirmation_for_actions: true
+    treat_untagged_speech_as: spitball
+rollback_and_audit:
+  requires_audit_event_on_enable_or_disable: true
+  rollback_register_ref: /ledger/ROLLBACKS.md
+  audit_events_dir: /ledger/audit_events/
+  safe_disable_without_data_loss: true

@@ -1,0 +1,13 @@
+// Offline reference only. Materialize actual tag ownership and validate against
+// your own tailnet before applying anything. The wildcard is a local convention.
+{
+  "tagOwners": {
+    "tag:ygg-core-control": ["autogroup:admin"],
+    "tag:ygg-agent-*": ["autogroup:admin"],
+    "tag:ygg-quarantine": ["autogroup:admin"],
+  },
+  "hosts": {"ygg-control-01": "100.64.0.1/32"},
+  "acls": [
+    {"action": "accept", "src": ["tag:ygg-quarantine"], "dst": ["ygg-control-01:8443"]},
+  ],
+}
