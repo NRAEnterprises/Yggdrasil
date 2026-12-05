@@ -11,7 +11,7 @@ test = ['pytest>=8,<10']
 py-modules = ['ygg_common', 'audit_repo']
 
 [tool.setuptools.packages.find]
-include = ['agents', 'projects', 'ledger', 'authority', 'authority.tailscale', 'comms', 'extensions']
+include = ['agents', 'projects', 'ledger', 'authority', 'authority.tailscale', 'comms', 'extensions', 'onboarding']
 
 [tool.pytest.ini_options]
 testpaths = ['tests']

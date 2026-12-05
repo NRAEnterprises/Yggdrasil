@@ -4,6 +4,7 @@ from ipaddress import ip_address, ip_network
 import math
 from pathlib import Path
 
+from onboarding.wizard import ensure_ready
 from ygg_common import (AGENT, Transaction, audit_event, identifier, locked, mapping, next_audit_event_path,
                         now_utc, project_ok, read_yaml, repo_path, rows, stamp)
 
@@ -138,6 +139,7 @@ def _apply(agent_id, actor, repo_root, *, reason=None, quarantine=False, cooldow
 def promote_agent(agent_id, actor, repo_root, dry_run=False):
     """Validate and promote a pending agent."""
     try:
+        ensure_ready(repo_root, interactive=not dry_run)
         return _apply(agent_id, actor, repo_root, dry_run=dry_run)
     except (ValueError, KeyError, TypeError) as exc:
         raise AgentLifecycleError(str(exc)) from exc

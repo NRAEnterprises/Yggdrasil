@@ -2,6 +2,10 @@
 
 Local Python toolkit for project isolation, message-envelope routing, agent lifecycle, rollback records, and auditing. The attached scaffold was reconstructed as a working repository; it is not a deployed service.
 
+## Set up your workspace
+
+Before promoting your first agent, run `python -m onboarding` in a local terminal. The wizard guides you through seven required account/resource checks and lets you opt into optional or custom services. Use your own **separate private GitHub workspace**, not the source repository. See the [first-run guide](docs/first-run.md).
+
 ## Run it
 
 Use Python 3.11+ on Linux/macOS and run from the repository root.
@@ -20,6 +24,7 @@ python -m projects.provision_project --project-id proj_alpha --actor OP-01 --dry
 python -m projects.provision_project --project-id proj_alpha --actor OP-01
 python -m authority.tailscale.check_tailscale_consistency
 python -m extensions.validate_extension
+python -m onboarding --status
 python audit_repo.py --json
 ```
 

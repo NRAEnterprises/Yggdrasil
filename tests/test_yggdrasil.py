@@ -24,7 +24,8 @@ def save(path, data):
 
 
 @pytest.fixture
-def repo(tmp_path):
+def repo(tmp_path, monkeypatch):
+    monkeypatch.setattr("agents.lifecycle.ensure_ready", lambda *_a, **_k: None)
     for name in ('agents', 'authority', 'comms', 'connectors', 'extensions', 'ledger', 'projects', 'scratchpad', 'artifacts'):
         shutil.copytree(ROOT / name, tmp_path / name, ignore=shutil.ignore_patterns('__pycache__'))
     return tmp_path
